@@ -1,0 +1,825 @@
+body{
+    margin: 0;
+    padding: 0;
+    background: #000000;
+    scroll-behavior: smooth;
+    
+}
+
+/* تم تعديل الحرف الناقص لتطابق الـ HTML (contaier) */
+.contaier{
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    width: 100%;
+    
+}
+
+
+
+.head-left{
+    display:flex;
+    align-items:center;
+}
+
+.head-left img{
+    width: 40px;
+    height: 40px;
+    margin-right: 20px;
+}
+
+.head-left button{
+    padding: 10px 20px;
+    border: none;
+    outline: none;
+    background: #fff;
+    color: #000;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}        
+
+.head-left button:hover{
+    opacity: 0.7;
+}
+
+
+
+.head-right p {
+    margin: 0;
+}
+
+/* --- الهيدر المطور بالتأثير الزجاجي المستوحى من كودك --- */
+header {
+    position: absolute;
+    top: 20px; /* نزلناه شوية عشان يبان تأثير الحواف الدائرية */
+    right: 40px;
+    left: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 999;
+    padding: 10px 30px;
+    
+    /* تأثير الـ Glassmorphism الزجاجي */
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.head-left {
+    display: flex;
+    align-items: center;
+}
+
+.head-left img {
+    width: 40px;
+    height: 40px;
+    margin-right: 20px;
+}
+
+.head-left button {
+    padding: 10px 20px;
+    border: none;
+    outline: none;
+    background: #fff;
+    color: #000;
+    font-size: 16px;
+    border-radius: 25px; /* غيرتها لـ 25px عشان تتماشى مع انحناءات الهيدر الجديد */
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}        
+
+.head-left button:hover {
+    background: #edff66; /* تاتش من لون ثيم موقعك عند التحويم */
+    transform: translateY(-2px);
+}
+
+/* القائمة اليمنى المدمجة */
+.navbar {
+    display: flex;
+    justify-content: center;
+    gap: 1rem; /* مسافة متناسقة بين اللينكات */
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.05rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 25px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+}
+
+/* تأثير اللمعان السحري عند التحويم (Shine Effect) */
+.nav-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg,
+    transparent, rgba(255, 255, 255, 0.3),
+    transparent);
+    transition: left 0.5s;
+}
+
+.nav-link:hover::before {
+    left: 100%;
+}
+
+.nav-link:hover {
+    color: #000; /* خليت الخلفية بيضاء والكتابة سوداء عشان تليق مع زر الـ products */
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+}
+
+.hero-section{
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+.hero-vid{
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* [تعديل أساسي] استهداف الفيديو الرئيسي مباشرة ليمرئ الشاشة بالكامل */
+.hero-vid video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-info{
+    z-index: 1;
+    position: absolute;
+    top: 80px;
+    left: 50px;
+}
+
+.hero-info h1 {
+    font-size: 120px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 900;
+    font-style: normal;
+    margin-bottom: 20px;
+    margin-top: 30px;
+    
+    /* --- تدرج الألوان المتحرك --- */
+    /* اخترت ألوان تليق مع ثيم الـ Gaming والموقع بتاعك (الفسفوري، السايان، البنفسجي) */
+    background: linear-gradient(120deg, #edff66, #00ffff, #764ba2, #edff66);
+    background-size: 300% 300%; /* تكبير الخلفية عشان الحركة تبان ناعمة وتتنقل بين الألوان */
+    
+    /* تفريغ الألوان داخل النص فقط */
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    /* استدعاء الأنيميشن */
+    animation: moveGradient 2.5s ease infinite;
+}
+
+/* --- كود حركية الألوان (Animation) --- */
+@keyframes moveGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.hero-info p{
+    color:white;
+    max-width:210px;
+}
+
+.hero-info button{
+    background-color:#edff66;
+    border:2px solid #edff66;
+    padding:10px 40px;
+    border-radius:20px;
+    cursor:pointer;
+    color:black;
+    transition:0.3s;
+}
+
+.hero-info button:hover{
+    background-color:transparent;
+    color:#edff66;
+    transition:0.5s;
+}
+
+.gaming-text{
+    font-size: 120px;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    position: absolute;
+    right:20px;
+    bottom:30px; 
+    color:#fff;
+
+
+    font-size: 120px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 900;
+    font-style: normal;
+    margin-bottom: 20px;
+    margin-top: 30px;
+    
+    /* --- تدرج الألوان المتحرك --- */
+    /* اخترت ألوان تليق مع ثيم الـ Gaming والموقع بتاعك (الفسفوري، السايان، البنفسجي) */
+    background: linear-gradient(120deg, #edff66, #00ffff, #764ba2, #edff66);
+    background-size: 300% 300%; /* تكبير الخلفية عشان الحركة تبان ناعمة وتتنقل بين الألوان */
+    
+    /* تفريغ الألوان داخل النص فقط */
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    /* استدعاء الأنيميشن */
+    animation: moveGradient 6s ease infinite;
+}
+
+/* --- كود حركية الألوان (Animation) --- */
+@keyframes moveGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.next-btn{
+    width:200px;
+    height:200px;
+    background-color:#edff66b6;
+    position: absolute;
+    left: 45%;
+    bottom:45%;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    font-weight: bold;
+    font-size: 30px;
+    cursor: pointer;
+    z-index:100;
+    opacity:0;
+    transition: 0.5s;
+}
+
+.next-btn:hover{
+    opacity:1;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.616);
+}
+
+.about-section{
+    width:100%;
+    height:100%;
+    margin-top:200px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    color:white;
+}
+
+.image-box{
+    width:360px;
+    height:510px;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50px;
+}
+
+.image-box img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.about-section p{
+    font-size:12px;
+}
+
+.about-section h1{
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 900;
+    font-size:100px;
+    max-width:1150px;
+    text-align:center;
+    margin:25px 0;
+    text-transform:uppercase;
+    background: linear-gradient(to right, #edff66, #00ffff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.about-section h4{
+    margin-top:50px;
+    margin-bottom:0;
+}
+
+.about-section h5{
+    margin-top:5px;
+    color:gray;
+    max-width:425px;
+    text-align:center;
+    line-height:25px;
+}
+
+.info-section{
+    display:flex;
+    flex-direction:column;
+    position:relative;
+    width:80%;
+    margin-top:100px;
+   
+}
+
+.info-section h3{
+    margin-bottom:0px;
+}
+
+.info-section p{
+    margin-top:5px;
+    color:gray;
+    max-width:400px;
+    line-height:25px;
+}
+
+.info-cards{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr); /* تعديل لعرض عمودين متساويين ومتجاوبين */
+    gap:20px;
+    width:100%;
+    margin-top:30px;
+}
+
+.card{
+    position:relative;
+    width:100%;
+    height:40vh;
+    overflow:hidden;
+    border:1px solid gray;
+    border-radius:20px;
+    transition:0.5s;
+}
+
+
+.card video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+.card h1{
+    position:absolute;
+    margin:0;
+    top:10px;
+    left:5%;
+    font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size:60px;
+    z-index:1;
+
+
+
+
+       /* اخترت ألوان تليق مع ثيم الـ Gaming والموقع بتاعك (الفسفوري، السايان، البنفسجي) */
+    background: linear-gradient(120deg, #edff66, #00ffff, #764ba2, #edff66);
+    background-size: 300% 300%; /* تكبير الخلفية عشان الحركة تبان ناعمة وتتنقل بين الألوان */
+    
+    /* تفريغ الألوان داخل النص فقط */
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    /* استدعاء الأنيميشن */
+    animation: moveGradient 2.5s ease infinite;
+}
+
+/* --- كود حركية الألوان (Animation) --- */
+@keyframes moveGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+
+.card button {
+    position: absolute;
+    bottom: 20px;
+    left: 5%;
+    z-index: 1;
+    padding: 10px 20px;
+    background: #edff66;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+
+.card:hover video {
+    transform: scale(1.1);
+    transition: 0.5s;
+}
+
+
+
+
+.card:hover {
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.616);
+    transition: 0.5s;
+}
+
+
+
+
+.card:nth-child(1) {
+    grid-column: span 2;
+
+}
+
+
+.card:nth-child(2)  {
+    grid-row: span 2;
+    height:83vh;
+}
+
+
+
+
+
+
+.contact-section {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* ملء الشاشة بالكامل */
+    background: #000000;
+    display: flex;
+    align-items: center;      /* توسيط الكلام عمودياً */
+    justify-content: center;   /* توسيط الكلام أفقياً */
+    overflow: hidden;         /* يمنع ظهور أي شريط تمرير بسبب حواف الصور */
+}
+
+/* المحتوى النصي في المنتصف */
+.contact-content {
+    position: relative;
+    z-index: 10; /* ليكون فوق مستوى الصور دائماً */
+    text-align: center;
+    max-width: 700px; /* يمنع النص من العرض الزائد ليترك مساحة للصور */
+    padding: 0 20px;
+}
+
+.contact-content .subtitle {
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 15px;
+}
+
+.contact-content h1 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 900;
+    font-size: 40px; /* مقاس متناسق مع الصورة */
+    line-height: 1.3;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+    color: #fff;
+}
+
+/* تصميم الزر مثل الصورة */
+.contact-btn {
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 12px 30px;
+    font-weight: bold;
+    font-size: 14px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+.contact-btn:hover {
+    background: #edff66; /* لمسة من لون ثيم موقعك عند التحويم */
+}
+
+/* --- توزيع الصور في الزوايا والأطراف بدقة --- */
+
+/* الصورة العلوية اليسرى (الصخرة المشتعلة) */
+.contact-section .img1 {
+    position: absolute;
+    top: 5%;
+    left: 2%;
+    width: 240px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* الصورة اليمنى الطولية (شخصية الأنمي مع السيوف) */
+.contact-section .img2 {
+    position: absolute;
+    right: 0;
+    top: 15%;
+    height: 70vh; /* ممتدة طولياً لأسفل الشاشة */
+    width: auto;
+    object-fit: contain;
+}
+
+/* الصورة السفلية اليسرى (السائل المضيء الأزرق) */
+.contact-section .img3 {
+    position: absolute;
+    bottom: 5%;
+    left: 3%;
+    width: 200px;
+    height: auto;
+    object-fit: contain;
+}
+
+
+
+
+
+
+
+
+
+
+.autoBlur{
+    animation: autoBlurAnimation linear both;
+    animation-timeline:view() ;
+
+}
+
+
+
+@keyframes autoBlurAnimation{
+    0%{
+        filter: blur(40px);
+    }
+
+    40%,60%{
+        filter: blur(0);
+        transform: translateY(0px);
+        opacity: 1;
+    }
+
+    100%{
+        filter: blur(40px);
+        transform: translateY(-200px);
+        opacity: 0;
+    }
+}
+
+
+
+
+.autoDisplay{
+    animation: autoDisplayAnimation both;
+    animation-timeline: view(70% 5%);
+}
+
+
+@keyframes autoDisplayAnimation{
+    from{
+        opacity: 0;
+        transform: translateY(200px);scale: (0.3);
+    } to{
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+
+
+
+.autoTakeFull{
+    animation: autoTakeFullAnimation both;
+    animation-timeline: view(70% 65%);
+}
+
+
+@keyframes autoTakeFullAnimation{
+    to{
+        width: 100%;
+        height: 100vh;
+        border-radius: 0;
+        margin-bottom:100px;
+    }
+}
+
+
+.footer{
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgba(41, 23, 23, 0.616);
+    backdrop-filter: blur(10px);
+    height: 100px;
+    padding: 0 40px;
+    box-sizing: border-box;
+}
+
+.footer p{
+    margin: 0 20px;
+    color: white; /* لو مش معرفها فوق كده ممكن تبقى سودا على خلفية غامقة */
+}
+
+.footer ul{
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.footer a{
+    text-decoration: none;
+    color: white;
+    padding: 7px 7px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.616);
+    transition: 0.3s;
+    margin: 0 10px;
+    display: inline-flex;       /* عشان الأيقونة تتمركز كويس جوا الدايرة */
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.footer a:hover{
+    background-color: rgba(255, 255, 255, 0.616);
+    color: #000;
+}
+
+
+
+.search-section {
+    width: 100%;
+    min-height: 50vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 0;
+}
+
+.search-box-main {
+    width: 80%;
+    max-width: 800px;
+    text-align: center;
+}
+
+.search-input-wrapper {
+    display: flex;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+#main-search-input {
+    flex: 1;
+    padding: 15px 20px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    font-size: 18px;
+}
+
+.search-input-wrapper button {
+    padding: 0 30px;
+    border-radius: 30px;
+    background: #edff66;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+
+
+.thinking-loader {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 0;
+}
+
+.thinking-loader span {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(120deg, #edff66, #00ffff, #764ba2);
+    background-size: 300% 300%;
+    animation: bounceGlow 1.2s ease-in-out infinite, moveGradientDot 2s ease infinite;
+    box-shadow: 0 0 15px rgba(237, 255, 102, 0.6);
+}
+
+.thinking-loader span:nth-child(2) { animation-delay: 0.15s, 0.3s; }
+.thinking-loader span:nth-child(3) { animation-delay: 0.3s, 0.6s; }
+
+@keyframes bounceGlow {
+    0%, 80%, 100% { transform: translateY(0); opacity: 0.6; }
+    40% { transform: translateY(-18px); opacity: 1; }
+}
+
+@keyframes moveGradientDot {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
